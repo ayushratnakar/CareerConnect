@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect | Build Your Future</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+
+<nav class="navbar">
+    <a href="/" class="logo">Career<span>Connect.</span></a>
+
+    <div class="nav-links">
+        <a href="/" class="active">Home</a>
+        <a href="#jobs">Find Jobs</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About Us</a>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="/admin" class="login-btn">Admin Login</a>
+        <a href="#" class="register-btn">Get Started ↗</a>
+    </div>
+</nav>
+
+
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="tag">✦ YOUR NEXT OPPORTUNITY STARTS HERE</span>
+
+        <h1>
+            Discover Your Next<br>
+            <span>Career Opportunity.</span>
+        </h1>
+
+        <p>
+            Find jobs that match your skills, explore new career paths
+            and take the next step towards your dream profession.
+        </p>
+
+        <form class="search-box" action="/" method="get">
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Search job title, company or keyword..."
+                th:value="${keyword}">
+
+            <button type="submit">Search Jobs →</button>
+        </form>
+
+        <div class="popular">
+            <strong>Popular searches:</strong>
+            <a href="/?keyword=Java">Java Developer</a>
+            <a href="/?keyword=Python">Python</a>
+            <a href="/?keyword=Data">Data Analyst</a>
+        </div>
+
+        <div class="hero-note">
+            <span>✓</span> Discover opportunities
+            <span>✓</span> Build your career
+        </div>
+
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <h2 th:text="${jobs.size()}">0</h2>
+        <p>Available Jobs</p>
+    </div>
+    <div class="stat-card">
+        <h2>01</h2>
+        <p>Career Platform</p>
+    </div>
+    <div class="stat-card">
+        <h2>24/7</h2>
+        <p>Explore Opportunities</p>
+    </div>
+    <div class="stat-card">
+        <h2>∞</h2>
+        <p>Possibilities</p>
+    </div>
+</section>
+
+<section class="categories-section" id="categories">
+    <div class="section-heading">
+        <div>
+            <span class="tag">EXPLORE YOUR INTERESTS</span>
+            <h2>Explore Job Categories</h2>
+            <p>Find opportunities in the field you want to grow in.</p>
+        </div>
+    </div>
+
+    <div class="category-container">
+        <a href="/?keyword=Java" class="category-card">
+            <span class="category-icon">☕</span>
+            <h3>Java Developer</h3>
+            <p>Explore Java opportunities →</p>
+        </a>
+
+        <a href="/?keyword=Python" class="category-card">
+            <span class="category-icon">🐍</span>
+            <h3>Python Developer</h3>
+            <p>Explore Python opportunities →</p>
+        </a>
+
+        <a href="/?keyword=Web" class="category-card">
+            <span class="category-icon">🌐</span>
+            <h3>Web Development</h3>
+            <p>Explore web opportunities →</p>
+        </a>
+
+        <a href="/?keyword=Data" class="category-card">
+            <span class="category-icon">📊</span>
+            <h3>Data Analyst</h3>
+            <p>Explore data opportunities →</p>
+        </a>
+    </div>
+</section>
+
+<section class="jobs-section" id="jobs">
+
+    <div class="section-heading">
+        <div>
+            <span class="tag">HANDPICKED OPPORTUNITIES</span>
+            <h2 th:if="${keyword == null or keyword.isEmpty()}">Latest Job Opportunities</h2>
+            <h2 th:unless="${keyword == null or keyword.isEmpty()}">
+                Search Results
+            </h2>
+            <p>Explore opportunities and find the right role for you.</p>
+        </div>
+        <span class="job-count" th:text="${jobs.size()} + ' Jobs Found'">0 Jobs Found</span>
+    </div>
+
+    <div class="job-container">
+
+        <div class="job-card" th:each="job : ${jobs}">
+
+            <div class="job-top">
+                <div class="company-icon"
+                     th:text="${#strings.substring(job.company,0,1)}">C</div>
+
+                <span class="job-type" th:text="${job.jobType}">Full Time</span>
+            </div>
+
+            <h3 th:text="${job.title}">Job Title</h3>
+
+            <p class="company" th:text="${job.company}">Company Name</p>
+
+            <div class="job-info">
+                <span>📍 <span th:text="${job.location}">Location</span></span>
+                <span>💰 <span th:text="${job.salary}">Salary</span></span>
+            </div>
+
+            <p class="job-description"
+               th:text="${job.description}">Job description</p>
+
+            <a th:href="@{/jobs/{id}(id=${job.id})}"
+               class="apply-btn">View Details →</a>
+        </div>
+
+        <div class="empty-state" th:if="${jobs.isEmpty()}">
+            <div class="empty-icon">🔎</div>
+            <h3>No Jobs Found</h3>
+            <p>Try another keyword to discover more opportunities.</p>
+            <a href="/" class="register-btn">View All Jobs</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="career-banner" id="about">
+    <div>
+        <span class="tag">YOUR FUTURE, YOUR CHOICE</span>
+        <h2>Don't just find a job.<br>Build a career you love.</h2>
+        <p>Explore opportunities, improve your skills and move forward with confidence.</p>
+    </div>
+    <a href="#jobs" class="banner-btn">Explore Jobs →</a>
+</section>
+
+<footer>
+    <a href="/" class="logo">Career<span>Connect.</span></a>
+    <p>Connecting talent with opportunity.</p>
+    <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="#jobs">Find Jobs</a>
+        <a href="#categories">Categories</a>
+    </div>
+    <p class="copyright">© 2026 CareerConnect. All rights reserved.</p>
+</footer>
+      <script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("keyword")) {
+        window.addEventListener("load", function () {
+            document.getElementById("jobs").scrollIntoView({
+                behavior: "smooth"
+            });
+        });
+    }
+</script>
+</body>
+</html>

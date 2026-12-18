@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job | CareerConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f6fc;
+            color: #25233a;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #211d50;
+            color: white;
+            padding: 30px 18px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0 0 45px 10px;
+        }
+
+        .logo span {
+            color: #aaa4ff;
+        }
+
+        .nav-link {
+            display: block;
+            color: #d5d2ed;
+            text-decoration: none;
+            padding: 14px 16px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #635bdb;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 38px 42px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #635bdb;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #85849a;
+            font-size: 14px;
+        }
+
+        .form-card {
+            max-width: 850px;
+            background: white;
+            border: 1px solid #eeeef5;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 5px 25px rgba(35,32,80,0.05);
+        }
+
+        .form-heading {
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eeeef5;
+        }
+
+        .form-heading h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .form-heading p {
+            color: #9290a4;
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #444258;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e4e3ed;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #333148;
+            background: white;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #635bdb;
+            box-shadow: 0 0 0 3px rgba(99,91,219,0.10);
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #eeeef5;
+        }
+
+        .save-btn {
+            background: #635bdb;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #4e46c4;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            background: #f1f0f8;
+            color: #625f78;
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .logo {
+                margin: 0 0 15px;
+            }
+
+            .nav-link {
+                display: inline-block;
+                padding: 10px;
+                margin: 0 4px 0 0;
+                font-size: 12px;
+            }
+
+            .main {
+                padding: 22px 14px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Career<span>Connect.</span></div>
+
+        <a href="/admin" class="nav-link">Dashboard</a>
+        <a href="/admin/jobs" class="nav-link active">Manage Jobs</a>
+        <a href="/" class="nav-link">Visit Website ↗</a>
+    </aside>
+
+    <main class="main">
+
+        <a href="/admin/jobs" class="back-link">← Back to Manage Jobs</a>
+
+        <header class="topbar">
+            <h1>Edit Job</h1>
+            <p class="subtitle">Update the details of this job opportunity.</p>
+        </header>
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <h2>Update Job Information</h2>
+                <p>Make changes to the existing job listing below.</p>
+            </div>
+
+            <form th:action="@{/admin/jobs/update/{id}(id=${job.id})}"
+                  th:object="${job}" method="post">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Job Title</label>
+                        <input type="text" th:field="*{title}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" th:field="*{company}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" th:field="*{location}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job Type</label>
+                        <select th:field="*{jobType}" required>
+                            <option value="Full Time">Full Time</option>
+                            <option value="Part Time">Part Time</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Salary</label>
+                        <input type="text" th:field="*{salary}" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Job Description</label>
+                        <textarea th:field="*{description}" required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">Update Job →</button>
+                    <a href="/admin/jobs" class="cancel-btn">Cancel</a>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+</div>
+</body>
+</html>

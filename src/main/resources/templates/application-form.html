@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job | CareerConnect</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a href="/" class="logo">Career<span>Connect.</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#jobs">Find Jobs</a>
+        <a href="/#categories">Categories</a>
+    </div>
+    <div class="nav-buttons">
+        <a href="/" class="register-btn">Back to Jobs</a>
+    </div>
+</nav>
+
+<section class="jobs-section">
+    <div class="section-heading">
+        <div>
+            <span class="tag">TAKE THE NEXT STEP</span>
+            <h2>Apply for Job</h2>
+            <p>Complete the form below to submit your application.</p>
+        </div>
+    </div>
+
+    <div class="job-details-card">
+        <h2 th:text="${job.title}">Job Title</h2>
+        <p class="company" th:text="${job.company}">Company Name</p>
+
+        <form th:action="@{/jobs/{id}/apply(id=${job.id})}"
+              th:object="${application}" method="post"
+              enctype="multipart/form-data">
+
+            <label>Full Name</label>
+            <input type="text" th:field="*{applicantName}" required>
+
+            <label>Email Address</label>
+            <input type="email" th:field="*{email}" required>
+
+            <label>Phone Number</label>
+            <input type="tel" th:field="*{phone}"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Upload Resume (PDF only)</label>
+            <input type="file" name="resume"
+                   accept=".pdf,application/pdf" required>
+
+            <button type="submit" class="details-apply-btn">
+                Submit Application →
+            </button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <a href="/" class="logo">Career<span>Connect.</span></a>
+    <p>Connecting talent with opportunity.</p>
+    <p class="copyright">© 2026 CareerConnect. All rights reserved.</p>
+</footer>
+</body>
+</html>

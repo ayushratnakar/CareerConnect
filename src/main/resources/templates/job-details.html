@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | CareerConnect</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Career<span>Connect.</span></a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#jobs" class="active">Find Jobs</a>
+        <a href="/#categories">Categories</a>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="/" class="register-btn">Back to Jobs</a>
+    </div>
+</nav>
+
+<section class="jobs-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="tag">CAREER OPPORTUNITY</span>
+            <h2>Job Details</h2>
+            <p>Explore this opportunity and take the next step in your career.</p>
+        </div>
+    </div>
+
+    <div class="job-details-card">
+
+        <div class="job-top">
+            <div class="company-icon"
+                 th:text="${#strings.substring(job.company,0,1)}">C</div>
+
+            <span class="job-type" th:text="${job.jobType}">Full Time</span>
+        </div>
+
+        <h1 th:text="${job.title}">Job Title</h1>
+
+        <h3 class="company" th:text="${job.company}">Company Name</h3>
+
+        <div class="job-info">
+            <span>📍 <span th:text="${job.location}">Location</span></span>
+            <span>💰 <span th:text="${job.salary}">Salary</span></span>
+        </div>
+
+        <div class="details-description">
+            <h2>Job Description</h2>
+            <p th:text="${job.description}">Job description goes here.</p>
+        </div>
+
+        <a th:href="@{/jobs/{id}/apply(id=${job.id})}" class="details-apply-btn">
+            Apply Now →
+        </a>
+
+        <p class="details-note">
+            Contact the company for application instructions.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    <a href="/" class="logo">Career<span>Connect.</span></a>
+    <p>Connecting talent with opportunity.</p>
+    <p class="copyright">© 2026 CareerConnect. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+target/
+.idea/
+.vscode/
+.DS_Store
+*.log
+uploads/
+.env
+application-local.properties
+src/main/resources/application.properties
