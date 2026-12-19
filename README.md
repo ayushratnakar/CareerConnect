@@ -2,6 +2,10 @@
 
 CareerConnect is a web-based Job Portal Application developed using Java and Spring Boot. It helps users explore job opportunities, search for jobs, and apply by submitting their details and resumes.
 
+## 🚀 Live Demo
+
+[View CareerConnect Live](https://careerconnect-production-4f4cc566.up.railway.app/)
+
 ## Features
 
 - Browse available job opportunities
